@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Peter Litwin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #f9f8f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 2rem;
+      color: #1a1a1a;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 2.5rem;
+    }
+
+    .divider {
+      width: 30px;
+      height: 1px;
+      background: #ccc;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* --- Gate --- */
+    .lock-dots {
+      font-size: 8px;
+      letter-spacing: 6px;
+      color: #bbb;
+      margin-bottom: 1.5rem;
+    }
+
+    label.code-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 12px;
+    }
+
+    input#code {
+      width: 100%;
+      padding: 11px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      color: #1a1a1a;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input#code:focus { border-color: #aaa; }
+
+    button.enter-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: #1a1a1a;
+      color: #f9f8f6;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button.enter-btn:hover { opacity: 0.75; }
+
+    .error-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #c0392b;
+      letter-spacing: 0.04em;
+      min-height: 18px;
+    }
+
+    /* --- Portfolio --- */
+    #portfolio { display: none; }
+    #portfolio.visible { display: block; }
+    #gate.hidden { display: none; }
+
+    .welcome-msg {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: #777;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    ul.samples {
+      list-style: none;
+      text-align: left;
+    }
+
+    ul.samples li {
+      border-top: 1px solid #e8e8e4;
+    }
+
+    ul.samples li:last-child {
+      border-bottom: 1px solid #e8e8e4;
+    }
+
+    ul.samples a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 2px;
+      font-size: 13px;
+      color: #1a1a1a;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    ul.samples a:hover { color: #888; }
+
+    ul.samples a .tag {
+      font-size: 10px;
+      color: #bbb;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .section-heading {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+      text-align: left;
+      margin-bottom: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e8e8e4;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 11px;
+      color: #ccc;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="name">Peter Litwin</p>
+    <p class="subtitle">Technical Writer &amp; Documentation Specialist</p>
+    <div class="divider"></div>
+
+    <!-- PASSCODE GATE -->
+    <div id="gate">
+      <p class="lock-dots">● ● ● ● ● ● ●</p>
+      <label class="code-label" for="code">Enter passcode to continue</label>
+      <input type="password" id="code" placeholder="· · · · · · · ·" autocomplete="off" />
+      <button class="enter-btn" onclick="checkCode()">View Portfolio</button>
+      <p class="error-msg" id="err"></p>
+    </div>
+
+    <!-- PORTFOLIO LINKS (shown after correct passcode) -->
+    <div id="portfolio">
+      <p class="welcome-msg">Welcome. Here are my writing samples.</p>
+      <!-- ============================================================
+           INSTRUCTIONS: Replace each PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE
+           with your actual Google Drive sharing URL.
+           ============================================================ -->
+
+      <p class="section-heading">Corporate Internal News &mdash; Technology-Related User Adoption &amp; Behaviors</p>
+      <ul class="samples">
+        <li>
+          <a href="https://drive.google.com/file/d/1lpk-wgEiI2Y7pKWUBuexG8S3J0sgQtIS/view?usp=drive_link" target="_blank">
+            Remote Working Best Practices <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1Fz7afBU17GFNNCCMa35DTlqD3m2X_CO7/view?usp=drive_link" target="_blank">
+            Safe Workspace <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/19UMc1aVCAmS223gr4FaRUkrN3MDVmcCv/view?usp=drive_link" target="_blank">
+            Smart Headset <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1ytLXB3k9VYTKRP4RXM11gJIa03szEKtr/view?usp=drive_link" target="_blank">
+            Update Zoom <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1eaqCyhM9BWMntPqsfiJDGyl2R4Or34dd/view?usp=drive_link" target="_blank">
+            Yammer / Teams <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="section-heading" style="margin-top: 2rem;">Security</p>
+      <ul class="samples">
+        <li>
+          <a href="https://drive.google.com/file/d/1D85sxz2Nh7Ra6CNNrIPgn-Eezz4CAYKC/view?usp=drive_link" target="_blank">
+            Policy: Employee Security Policy &amp; Best Practices <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1keOFtIUfGvgZNeFAL16o8iqnSaqwN1gm/view?usp=drive_link" target="_blank">
+            Procedure: Vulnerability Management &mdash; Cloud Infrastructure <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1keOFtIUfGvgZNeFAL16o8iqnSaqwN1gm/view?usp=drive_link" target="_blank">
+            Report: Phishing Report (for leadership) <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1Fz7afBU17GFNNCCMa35DTlqD3m2X_CO7/view?usp=drive_link" target="_blank">
+            News Article: Safe Workspace <span class="tag">Google Drive ↗</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="footer-note">&#169; Peter Litwin &mdash; All rights reserved</p>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // CHANGE YOUR PASSCODE HERE — replace YOURCODE with anything
+    // Passcode is case-insensitive (visitor can type upper or lower)
+    // ============================================================
+    const PASSCODE = "Mysampledrivepw!234%";
+
+    function checkCode() {
+      const val = document.getElementById('code').value.trim();
+      const err = document.getElementById('err');
+      if (val === PASSCODE) {
+        document.getElementById('gate').classList.add('hidden');
+        document.getElementById('portfolio').classList.add('visible');
+      } else {
+        err.textContent = 'Incorrect passcode. Please try again.';
+        document.getElementById('code').value = '';
+        document.getElementById('code').focus();
+      }
+    }
+
+    document.getElementById('code').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkCode();
+    });
+  </script>
+</body>
+</html>
